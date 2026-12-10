@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean’s natural numbers include zero and one. The final implication requires the smaller member to exceed one and the larger member to exceed it.",
+      "clause": "prime-divisor-sums",
+      "conclusion": "The first sum is A008472 and the second sum is A069359 on the positive inputs to which Wilson’s assertion applies.",
+      "definitions": "Mathlib primeFactors is a finite set of distinct prime divisors. The second sum adds exact quotients and distributes the factor in the OEIS reciprocal-sum description.",
+      "dependencies": "The sums use Mathlib finite prime factors, finite sums and natural-number quotients. The upstream squarefree derivative expands to the second sum.",
+      "hypotheses": "The summation index is a prime divisor of the relevant member. The strict order and composite guard make both members positive in every relevant case.",
+      "nonvacuity": "The OEIS first pair supplies a combined sum of five on each side, and the certified composite-smaller example uses the same two definitions.",
+      "quantifiers": "The two definitions apply to each positive member independently. The target substitutes the smaller and larger natural numbers into the same functions.",
+      "scope_and_credit": "The sequence name, opening COMMENTS and program give the definitions. Gerasimov contributed the entry and Wilson supplied the conjecture and program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal members fail strict order. Swapping two distinct pair members changes their numerical order but preserves both combined sums.",
+      "clause": "ordered-balance",
+      "conclusion": "The ordering and balance are antecedents of Wilson’s divisibility implication. The certified counterexample has equal combined sums of 141639.",
+      "definitions": "Balance compares the sum of the two A008472 values with the sum of the two A069359 values. Strict numerical order assigns the smaller member to the first variable.",
+      "dependencies": "The clause uses the finite sums introduced above the target and the order and addition operations on natural numbers.",
+      "hypotheses": "The first member is smaller than the second, and the two combined sums are equal. The remaining pair filters and the smaller member’s compositeness are additional antecedents.",
+      "nonvacuity": "The pair three and eight in the OEIS example is written smaller first and both combined sums are five. The fixed theorem supplies a composite-smaller instance.",
+      "quantifiers": "The target ranges over all natural-number choices for both members and uses strict numerical order to pick the smaller member in each pair.",
+      "scope_and_credit": "The OEIS name describes ordering the sequence by larger members. Its example and program place the smaller member first within an individual pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal prime sums fail the COMMENTS comparison. Equal prime and quotient sums of the larger member fail the program condition.",
+      "clause": "source-filters",
+      "conclusion": "Both source filters are antecedents in the frozen implication and the fixed Trureturing claim. The certified pair meets each filter individually.",
+      "definitions": "The COMMENTS comparison orders members by prime sum, so after numerical reordering it gives unequal prime sums. The program compares the larger member’s own two sums.",
+      "dependencies": "The comparisons use the two sums defined from distinct prime divisors and refer to the larger member via the target’s strict numerical order.",
+      "hypotheses": "The frozen conjunction includes both inequalities. The Mathematica condition tests the larger member directly, and the COMMENTS supply the separate prime-sum inequality.",
+      "nonvacuity": "For the certified pair, the two prime sums are 38 and 141601 and the larger member’s quotient sum is one. These values satisfy both inequalities.",
+      "quantifiers": "Each numerically ordered pair under consideration is subject to both stated filters. The universal variables express the local divisibility assertion for each pair.",
+      "scope_and_credit": "The review adopts the joint convention stated in the frozen manuscript and the fixed Blueprint. Wilson’s program and the opening COMMENTS supply separate filters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound rules out zero and one as composite smaller members. A prime smaller member does not activate the implication.",
+      "clause": "composite-smaller-divisible-by-six",
+      "conclusion": "The target requires six to divide the smaller member. The existing theorem negates that positive proposition using a composite smaller member with remainder four.",
+      "definitions": "The smaller member is composite exactly when it exceeds one and fails natural-number primality. Congruence to zero modulo six is equivalent to divisibility by six.",
+      "dependencies": "The conclusion is Mathlib divisibility on natural numbers. The proof citation is the fixed result for the same universally quantified claim.",
+      "hypotheses": "The first member belongs to a pair meeting the displayed balance and filters, exceeds one and is not prime. Its partner enters through the pair conditions.",
+      "nonvacuity": "In the certified pair, the smaller member 140140 is composite and the larger is 141601. The pair satisfies the premise and violates the required divisibility.",
+      "quantifiers": "Every ordered pair of natural numbers is tested. Wilson’s whenever clause becomes a universal implication whose conclusion is required for qualifying pairs.",
+      "scope_and_credit": "This is the second sentence of Robert G. Wilson v’s comment of 22 July 2015. The adjacent primality and strict-increase conjectures are separate questions. Trureturing supplies the disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a120e8739c3089e26aebf7ca5f04a304f0ba1e72937abd7573bb6a89345ddabf",
+  "repository": "lean4human/L4H-20261210-222201-483B-WilsonA260310BalancedPairDivisibilityBySix",
+  "reviewer_operation": "site-review-fBtRYSYzNykng04-sjEX4WSLM_K75Bg9GPd9LjHUhHc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s definitions and three displayed formulas account for the two exact divisor sums, numerical ordering, combined balance, both source filters, compositeness and divisibility. The OEIS first example and Mathematica program locate the smaller member in the odd slot, and Wilson’s second sentence supplies the universal implication for that member. The Blueprint uses the same joint pair convention and records a counterexample meeting both source filters. The adjacent conjectures ask separately about the two members’ primality and increase across pairs.",
+  "source_digest": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c",
+  "target_id": "proposition"
+}
