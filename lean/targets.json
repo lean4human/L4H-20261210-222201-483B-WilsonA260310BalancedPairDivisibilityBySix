@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-222201-483B-WilsonA260310BalancedPairDivisibilityBySix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Wilson conjectured that the smaller member of every balanced pair in OEIS A260310 is divisible by six whenever that member is composite. In the notation below, the claim is\n\n$$\\forall x,y\\in\\mathbb{N},\\quad \\operatorname{IsPair}(x,y)\\land x>1\\land\\neg\\operatorname{Prime}(x)\\ \\Longrightarrow\\ 6\\mid x.$$",
+          "title": "Wilson’s divisibility-by-six conjecture for OEIS A260310",
+          "value": "The target makes the divisibility clause independently checkable by specifying the balanced pair conditions and the precise composite and divisibility predicates."
+        },
+        "zh": {
+          "statement": "Wilson 猜想，OEIS A260310 的每个平衡数对中，较小的数若为合数，就能被 6 整除。用下文的记号写作\n\n$$\\forall x,y\\in\\mathbb{N},\\quad \\operatorname{IsPair}(x,y)\\land x>1\\land\\neg\\operatorname{Prime}(x)\\ \\Longrightarrow\\ 6\\mid x.$$",
+          "title": "Wilson 关于 OEIS A260310 中较小项能被 6 整除的猜想",
+          "value": "明确写出平衡数对的条件以及合数和整除的判据，使原条目中的整除子句可以单独检验。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert G. Wilson v"
+        ],
+        "locator": "OEIS A260310, COMMENTS, second sentence of Robert G. Wilson v’s 22 July 2015 conjecture",
+        "path": "README.md",
+        "prior_credit": "Robert G. Wilson v proposed the divisibility clause. Juri-Stepan Gerasimov submitted the sequence. The Trureturing project certified a counterexample in Theorem 1.4 of its A260310 Blueprint.",
+        "revision": "536e1a796440de6232f320d0dcc0960c34d22e55",
+        "sha256": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c"
+      },
+      "state": "preparing",
+      "target_digest": "321543b9529034b73df52d0cc303747353d832fa78a415782e36019c1674387c"
+    }
+  }
 }
