@@ -24,6 +24,30 @@
           "value": "明确写出平衡数对的条件以及合数和整除的判据，使原条目中的整除子句可以单独检验。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound on the smaller member excludes zero and one. Strict ordering excludes equal members. The two extra comparisons exclude ties between prime sums and equality of the larger member’s two sums.",
+        "correspondence": {
+          "conclusion": "Six divides the smaller member in every pair satisfying those conditions. The frozen declaration states Wilson’s positive implication. The fixed Trureturing theorem proves its negation.",
+          "correspondence": "The published first pair places the smaller number first. Ordering by prime-divisor sum in the COMMENTS becomes inequality of the two prime-divisor sums when the variables are ordered by size. The Mathematica routine tests the larger member’s two sums for inequality. The frozen target uses both filters, and the certified witness satisfies both.",
+          "definitions": "The two sums range over each member’s distinct prime divisors. The first sum adds those primes. The second adds the exact quotient of that member by each such prime, which equals the member times the sum of their reciprocals.",
+          "hypotheses": "The pair is ordered by numerical size, the combined prime sums and combined quotient sums agree, the prime sums differ, and the larger member has unequal prime and quotient sums. The smaller member is greater than one and is not prime.",
+          "reviewer": "site-review-fBtRYSYzNykng04-sjEX4WSLM_K75Bg9GPd9LjHUhHc",
+          "scope": "Wilson’s second sentence is the independent divisibility clause. His preceding sentence concerns which members are prime, and the preceding paragraph concerns strict increase of successive larger members.",
+          "source_statement": "The second sentence of the conjecture credited to Robert G. Wilson v in OEIS A260310 COMMENTS on 22 July 2015 asks for divisibility by six whenever the odd-indexed, smaller member is composite."
+        },
+        "dependencies": "The target uses Mathlib natural-number order, finite prime factors and sums, exact natural-number quotients at prime divisors, primality and divisibility. The OEIS entry and its generating program determine the mathematical reading. The fixed Blueprint and Lean result supply the separate disproof.",
+        "domains": "Both variables range over Lean natural numbers. The condition on the smaller member and the strict order make both members positive whenever the conclusion is required. Each indexed prime divides the relevant member, so natural-number division gives the exact quotient.",
+        "evidence": {
+          "audit_sha256": "5bd84ea2e1ce7752db6539eaf05938cf539e3b3f8bcb6409634dea2ffde26a60",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a120e8739c3089e26aebf7ca5f04a304f0ba1e72937abd7573bb6a89345ddabf"
+        },
+        "nonvacuity": "The fixed Theorem 1.4 exhibits the pair with smaller member 140140 and larger member 141601. It satisfies both filters and has a composite smaller member, with remainder four on division by six.",
+        "preparer": "site-publication-536e1a796440de6232f320d0dcc0960c34d22e55",
+        "reviewer": "site-review-fBtRYSYzNykng04-sjEX4WSLM_K75Bg9GPd9LjHUhHc",
+        "source_sha256": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c",
+        "target_digest": "321543b9529034b73df52d0cc303747353d832fa78a415782e36019c1674387c"
+      },
       "source": {
         "authors": [
           "Robert G. Wilson v"
@@ -34,7 +58,7 @@
         "revision": "536e1a796440de6232f320d0dcc0960c34d22e55",
         "sha256": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "321543b9529034b73df52d0cc303747353d832fa78a415782e36019c1674387c"
     }
   }

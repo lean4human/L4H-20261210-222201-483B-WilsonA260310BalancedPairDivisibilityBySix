@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $P(n)$ be the set of distinct prime divisors of $n$, and define\n\n$$S(n)=\\sum_{p\\in P(n)}p,\\qquad T(n)=\\sum_{p\\in P(n)}\\frac{n}{p}.$$",
+      "id": "prime-divisor-sums",
+      "lean_fragment": "  let S (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, p\n  let T (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, n / p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The functions $S$ and $T$ are OEIS A008472 and A069359, respectively. Write $\\operatorname{IsPair}(x,y)$ when\n\n$$x<y,\\qquad S(x)+S(y)=T(x)+T(y),\\qquad S(x)\\ne S(y),\\qquad S(y)\\ne T(y).$$",
+      "id": "ordered-balance",
+      "lean_fragment": "  ∀ x y : ℕ,\n    (x < y ∧ S x + S y = T x + T y ∧ S x ≠ S y ∧ S y ≠ T y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$x<y,\\qquad S(x)+S(y)=T(x)+T(y),\\qquad S(x)\\ne S(y),\\qquad S(y)\\ne T(y).$$\n\nThe entry’s COMMENTS order the two members by their distinct prime-divisor sums. Here the pair is written with the smaller number first, so that condition becomes $S(x)\\ne S(y)$. The MATHEMATICA code also requires $S(y)\\ne T(y)$ for the larger member.",
+      "id": "source-filters",
+      "lean_fragment": "  ∀ x y : ℕ,\n    (x < y ∧ S x + S y = T x + T y ∧ S x ≠ S y ∧ S y ≠ T y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wilson conjectured that the smaller member of every balanced pair in OEIS A260310 is divisible by six whenever that member is composite. In the notation below, the claim is\n\n$$\\forall x,y\\in\\mathbb{N},\\quad \\operatorname{IsPair}(x,y)\\land x>1\\land\\neg\\operatorname{Prime}(x)\\ \\Longrightarrow\\ 6\\mid x.$$",
+      "id": "composite-smaller-divisible-by-six",
+      "lean_fragment": "  ∀ x y : ℕ,\n    (x < y ∧ S x + S y = T x + T y ∧ S x ≠ S y ∧ S y ≠ T y) →\n      1 < x → ¬ Nat.Prime x → 6 ∣ x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-536e1a796440de6232f320d0dcc0960c34d22e55",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the two sums, the numerical order of the pair and the filters from the OEIS prose and its generating program. It states the divisibility conjecture as a universal implication. A previously certified pair supplies a counterexample to that implication.",
+      "credit": "Robert G. Wilson v proposed the divisibility conjecture on 22 July 2015. Juri-Stepan Gerasimov contributed the OEIS entry. The Trureturing project certified the counterexample in Theorem 1.4 of its A260310 Blueprint.",
+      "motivation": "Wilson asked whether the smaller number in a pair of OEIS A260310 is divisible by six whenever that number is composite. The pair balances the two members’ combined distinct-prime sums against their combined sums of quotients by distinct prime divisors.",
+      "statement": "Wilson conjectured that the smaller member of every balanced pair in OEIS A260310 is divisible by six whenever that member is composite. In the notation below, the claim is\n\n$$\\forall x,y\\in\\mathbb{N},\\quad \\operatorname{IsPair}(x,y)\\land x>1\\land\\neg\\operatorname{Prime}(x)\\ \\Longrightarrow\\ 6\\mid x.$$",
+      "title": "Wilson’s divisibility-by-six conjecture for OEIS A260310"
+    },
+    "zh": {
+      "contribution": "冻结命题明确两种求和、数对按数值排列的顺序，以及 OEIS 文字说明和生成程序的筛选条件，并将整除猜想表述为全称蕴含。已有形式化解答给出满足这些条件的反例。",
+      "credit": "Robert G. Wilson v 于二〇一五年七月二十二日提出整除猜想。Juri-Stepan Gerasimov 提交了该 OEIS 条目。Trureturing 项目在 A260310 Blueprint 的定理 1.4 中认证了反例。",
+      "motivation": "Wilson 提问，OEIS A260310 中每个平衡数对的较小项若为合数，是否总能被六整除。这里的平衡是指，两项的不同素因子之和加起来，等于各项分别除以其不同素因子所得的商加起来。",
+      "statement": "Wilson 猜想，OEIS A260310 的每个平衡数对中，较小的数若为合数，就能被 6 整除。用下文的记号写作\n\n$$\\forall x,y\\in\\mathbb{N},\\quad \\operatorname{IsPair}(x,y)\\land x>1\\land\\neg\\operatorname{Prime}(x)\\ \\Longrightarrow\\ 6\\mid x.$$",
+      "title": "Wilson 关于 OEIS A260310 中较小项能被 6 整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-222201-483B-WilsonA260310BalancedPairDivisibilityBySix",
+  "review_scope": {
+    "boundary_cases": "The bound on the smaller member excludes zero and one. Strict ordering excludes equal members. The two extra comparisons exclude ties between prime sums and equality of the larger member’s two sums.",
+    "correspondence": {
+      "conclusion": "Six divides the smaller member in every pair satisfying those conditions. The frozen declaration states Wilson’s positive implication. The fixed Trureturing theorem proves its negation.",
+      "correspondence": "The published first pair places the smaller number first. Ordering by prime-divisor sum in the COMMENTS becomes inequality of the two prime-divisor sums when the variables are ordered by size. The Mathematica routine tests the larger member’s two sums for inequality. The frozen target uses both filters, and the certified witness satisfies both.",
+      "definitions": "The two sums range over each member’s distinct prime divisors. The first sum adds those primes. The second adds the exact quotient of that member by each such prime, which equals the member times the sum of their reciprocals.",
+      "hypotheses": "The pair is ordered by numerical size, the combined prime sums and combined quotient sums agree, the prime sums differ, and the larger member has unequal prime and quotient sums. The smaller member is greater than one and is not prime.",
+      "reviewer": "site-review-fBtRYSYzNykng04-sjEX4WSLM_K75Bg9GPd9LjHUhHc",
+      "scope": "Wilson’s second sentence is the independent divisibility clause. His preceding sentence concerns which members are prime, and the preceding paragraph concerns strict increase of successive larger members.",
+      "source_statement": "The second sentence of the conjecture credited to Robert G. Wilson v in OEIS A260310 COMMENTS on 22 July 2015 asks for divisibility by six whenever the odd-indexed, smaller member is composite."
+    },
+    "dependencies": "The target uses Mathlib natural-number order, finite prime factors and sums, exact natural-number quotients at prime divisors, primality and divisibility. The OEIS entry and its generating program determine the mathematical reading. The fixed Blueprint and Lean result supply the separate disproof.",
+    "domains": "Both variables range over Lean natural numbers. The condition on the smaller member and the strict order make both members positive whenever the conclusion is required. Each indexed prime divides the relevant member, so natural-number division gives the exact quotient.",
+    "nonvacuity": "The fixed Theorem 1.4 exhibits the pair with smaller member 140140 and larger member 141601. It satisfies both filters and has a composite smaller member, with remainder four on division by six.",
+    "preparer": "site-publication-536e1a796440de6232f320d0dcc0960c34d22e55",
+    "reviewer": "site-review-fBtRYSYzNykng04-sjEX4WSLM_K75Bg9GPd9LjHUhHc",
+    "source_sha256": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c",
+    "target_digest": "321543b9529034b73df52d0cc303747353d832fa78a415782e36019c1674387c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert G. Wilson v"
+    ],
+    "locator": "OEIS A260310, COMMENTS, second sentence of Robert G. Wilson v’s 22 July 2015 conjecture",
+    "path": "README.md",
+    "prior_credit": "Robert G. Wilson v proposed the divisibility clause. Juri-Stepan Gerasimov submitted the sequence. The Trureturing project certified a counterexample in Theorem 1.4 of its A260310 Blueprint.",
+    "revision": "536e1a796440de6232f320d0dcc0960c34d22e55",
+    "sha256": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c"
+  },
+  "source_digest": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c",
+  "sources": {
+    "README.md": {
+      "sha256": "8807003136977864d3044e249a27eb610a0bca3b1d28d646ada67ed41151fd0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let S (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, p\n  let T (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, n / p\n  ∀ x y : ℕ,\n    (x < y ∧ S x + S y = T x + T y ∧ S x ≠ S y ∧ S y ≠ T y) →\n      1 < x → ¬ Nat.Prime x → 6 ∣ x\n",
+    "state": "preparing",
+    "target_digest": "321543b9529034b73df52d0cc303747353d832fa78a415782e36019c1674387c"
+  },
+  "target_id": "proposition"
+}
